@@ -1,0 +1,21 @@
+package com.example.parcial2.modelos.mapas;
+
+import com.example.parcial2.modelos.Cine;
+import com.example.parcial2.modelos.dtos.CineDTO;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface ICineMapa {
+
+    @Mapping(source = "nombre", target = "nombre")
+    @Mapping(source = "nit", target = "nit")
+    @Mapping(source = "detalleCine.direccion", target = "direccion")
+    @Mapping(source = "detalleCine.ciudad", target = "ciudad")
+    @Mapping(source = "detalleCine.telefono", target = "telefono")
+
+    CineDTO convertir_a_cineDto (Cine cine);
+    List<CineDTO> convertir_a_lista_cineDto(List<Cine> lista);
+}
