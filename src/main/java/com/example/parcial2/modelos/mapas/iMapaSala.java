@@ -15,7 +15,6 @@ public interface iMapaSala {
     @Mapping(source = "nombre", target = "nombre")
     @Mapping(source = "capacidad", target = "capacidad")
     @Mapping(source = "tipo", target = "tipo")
-    @Mapping(source = "cine.nombre", target = "cine")
     SalaDTO ConvertirDTO(Sala sala);
 
     List<SalaDTO>ConvertirListaDTO(List<Sala> sala);
