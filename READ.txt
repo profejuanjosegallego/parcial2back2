@@ -1,0 +1,47 @@
+La operación de lectura (GET en términos REST) es el proceso mediante el cual se extraen datos de la base de datos y se presentan al consumidor, utilizando la Abstracción para ocultar los detalles internos.
+
+1. Capa de Persistencia (Repositorio)
+El repositorio se encarga de la comunicación directa con la base de datos (BD).
+
+Abstracción Aplicada: El repositorio abstrae por completo el lenguaje SQL y el acceso a la BD. No escribes SELECT * FROM cines WHERE id = ?. Simplemente llamas a un método Java.
+
+Métodos Clave: Tu CineRepositorio (que extiende JpaRepository) ofrece automáticamente:
+
+findById(Long id): Busca un registro por su clave primaria. Devuelve un Optional para manejar el caso de que no exista el registro.
+
+findAll(): Recupera todos los registros de la tabla.
+
+2. Capa de Servicios (Lógica de Negocio)
+El servicio es el cerebro de la aplicación. Es el único que puede llamar al repositorio.
+
+Responsabilidad: Su función es aplicar lógica de negocio (aunque aquí es mínima), orquestar la llamada a la BD y realizar la conversión de objetos.
+
+Proceso Lógico (Método obtenerCinePorId):
+
+Llamada al Repositorio: El servicio invoca a cineRepositorio.findById(id).
+
+Manejo de la Respuesta: Recibe un Optional<Cine>. Si la entidad existe, extrae el objeto Cine (la Entidad).
+
+Abstracción y Conversión: Utiliza el Mapper (ICineMapa) para transformar el objeto Cine (Entidad) en un CineDTO.
+
+3. Capa de Mapeo (DTO y Mapper)
+Aquí se aplica el principio de Abstracción en su máxima expresión.
+
+Entidad (Cine): Es la representación completa del objeto en la base de datos (incluye relaciones con DetalleCine, Salas, y a veces timestamps o hashes).
+
+DTO (CineDTO): Es una abstracción simplificada del objeto, diseñada solo para ser enviada fuera de la aplicación (por ejemplo, al cliente web). Solo expone los campos que el cliente realmente necesita (nombre, nit, tal vez direccion).
+
+Función del Mapper: Es la clase o interfaz que realiza la conversión de Cine → CineDTO, seleccionando solo los atributos a exponer y ocultando los internos.
+
+Flujo de Datos (READ por ID)
+Solicitud: El cliente pide el Cine con ID 5.
+
+Servicio: Llama al Repositorio para obtener Cine(5).
+
+Repositorio: Ejecuta la consulta a H2, recupera todos los atributos del Cine 5.
+
+Servicio: Recibe el objeto Cine completo.
+
+Mapper: El Mapper toma el objeto Cine y crea un objeto CineDTO, copiando solo nombre, nit y direccion (tomada de la relación DetalleCine).
+
+Respuesta: El Servicio devuelve el CineDTO. La aplicación cliente nunca ve los detalles internos de JPA ni los objetos de DetalleCine y Salas completos, solo la abstracción limpia del DTO.
