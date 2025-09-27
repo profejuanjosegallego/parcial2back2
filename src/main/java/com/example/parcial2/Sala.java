@@ -1,7 +1,13 @@
 package com.example.parcial2;
 
+import jakarta.persistence.*;
+import lombok.*;
+
 @Entity
 @Table(name = "salas")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Sala {
 
     @Id
@@ -10,9 +16,9 @@ public class Sala {
 
     private String nombre;
     private Integer capacidad;
-    private String tipo; // 2D, 3D, IMAX...
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "cine_id", nullable = false)
+    // Relación N:1 con Cine
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cine_id")
     private Cine cine;
 }

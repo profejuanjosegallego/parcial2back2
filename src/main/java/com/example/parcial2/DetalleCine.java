@@ -1,18 +1,24 @@
 package com.example.parcial2;
 
+import jakarta.persistence.*;
+import lombok.*;
+
 @Entity
-@Table(name = "detalles_cine")
+@Table(name = "detalle_cine")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class DetalleCine {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String direccion;
-    private String ciudad;
+    private Integer aforo;
     private String telefono;
+    private String horario;
 
-    @OneToOne
-    @JoinColumn(name = "cine_id", nullable = false, unique = true)
+    // Relación inversa con Cine (no dueño de la relación)
+    @OneToOne(mappedBy = "detalle")
     private Cine cine;
 }
