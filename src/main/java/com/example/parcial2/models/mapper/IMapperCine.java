@@ -1,7 +1,7 @@
-package com.example.parcial2.models.maper;
+package com.example.parcial2.models.mapper;
 
 import com.example.parcial2.models.Cine;
-import com.example.parcial2.models.dtos.CineDTO;
+import com.example.parcial2.models.DTOs.CineDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
