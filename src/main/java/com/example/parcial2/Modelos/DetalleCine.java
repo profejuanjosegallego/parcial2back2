@@ -1,6 +1,5 @@
 package com.example.parcial2;
 
-@Entity
 @Table(name = "detalles_cine")
 public class DetalleCine {
 
