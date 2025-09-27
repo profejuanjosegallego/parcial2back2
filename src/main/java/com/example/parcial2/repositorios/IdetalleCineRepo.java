@@ -9,5 +9,5 @@ import java.util.List;
 
 @Repository
 public interface IdetalleCineRepo extends JpaRepository<DetalleCine, Integer> {
-    List<DetalleCine>findByNombre(String nombre);
+    List<DetalleCine>findByCiudad(String ciudad);
 }

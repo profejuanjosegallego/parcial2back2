@@ -17,14 +17,12 @@ public class Cine {
     @Column(name = "nit", length = 11, nullable = false, unique = false)
     private String nit;
 
-    @OneToOne(mappedBy = "cine")
+    @OneToOne(mappedBy = "cine", cascade = CascadeType.ALL)
     private DetalleCine detalle;
 
-    @OneToMany(mappedBy = "cine")
+    @OneToMany(mappedBy = "cine", cascade = CascadeType.ALL)
     private List<Sala> salas;
-
-    public Cine() {
-    }
+    public Cine() {}
 
     public Cine(Integer id, String nombre, String nit, DetalleCine detalle, List<Sala> salas) {
         this.id = id;
@@ -64,6 +62,9 @@ public class Cine {
 
     public void setDetalle(DetalleCine detalle) {
         this.detalle = detalle;
+        if (detalle != null) {
+            detalle.setCine(this);
+        }
     }
 
     public List<Sala> getSalas() {

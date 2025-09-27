@@ -1,7 +1,9 @@
 package com.example.parcial2.modelos.mapas;
 
 import com.example.parcial2.modelos.Cine;
+import com.example.parcial2.modelos.Sala;
 import com.example.parcial2.modelos.dtos.CineDTO;
+import com.example.parcial2.modelos.dtos.SalaDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -12,8 +14,8 @@ public interface IMapaSala {
     @Mapping(source = "nombre", target = "nombre")
     @Mapping(source = "capacidad", target = "capacidad")
     @Mapping(source = "tipo", target = "tipo")
-    CineDTO convertir_a_dto(Cine cine);
-    List<CineDTO>covertir_lista_a_dto(List<Cine> lista);
+    SalaDTO convertir_a_dto(Sala sala);
+    List<SalaDTO> convertir_lista_a_dto(List<Sala> lista);
 
 
 
