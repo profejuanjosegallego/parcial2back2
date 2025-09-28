@@ -1,101 +1,65 @@
 Parcial 2 - Backend de Gestión de Cines
-¡Bienvenido al backend de la aplicación de gestión de cines!
+¡Hola profe! Este es el registro de cambios y mejoras que implementé en el backend del proyecto. El objetivo principal fue migrar de una estructura básica a una arquitectura de capas robusta y aplicar tipado fuerte y mejores prácticas en la persistencia de datos.
 
-Este proyecto ha pasado por una serie de refactorizaciones y mejoras clave para transformarse de un conjunto básico de clases de Spring Boot a un backend robusto, escalable y con una arquitectura clara.
+1. 🏗️ Arquitectura de Capas (Refactorización de Estructura)
+El cambio más crucial fue dividir el código en paquetes funcionales. Antes, todo estaba en el paquete raíz com.example.parcial2, lo cual dificultaba el mantenimiento y la escalabilidad.
 
-A continuación, detallo los cambios principales que implementé en esta versión del proyecto.
+La nueva estructura en capas es la siguiente:
 
-1. Refactorización de la Estructura (Separación de Responsabilidades)
-El cambio más importante fue la migración de la estructura original, donde todas las clases (Entidades JPA) estaban en el paquete raíz com.example.parcial2, a una estructura de capas clara.
+Paquete Raíz (com.example.parcial2): Fue eliminado como contenedor de clases principales.
 
-Capa Antigua
+Nuevo paquete modelos: Contiene las Entidades JPA (Cine, Sala, etc.).
 
-Capa Nueva
+Nuevo paquete repositorios: Contiene las interfaces de Acceso a Datos (JpaRepository).
 
-Propósito
+Nuevo paquete servicios: Contiene la Lógica de Negocio (donde se aplica la lógica y se llama a los Repositorios).
 
-Paquete Raíz
+Nuevos paquetes modelos.dtos y modelos.mapas: Se utilizan para el Mapeo de Datos (CineDTO y el IMapaCine de MapStruct) para desacoplar la API de la capa de persistencia.
 
-modelos
+Nuevo paquete ayudas: Contiene clases o Enums auxiliares como tipoSala.
 
-Contiene las clases de las entidades JPA (Cine, Sala, DetalleCine).
+Esta reorganización garantiza que cada componente solo se encargue de una cosa (Principio de Responsabilidad Única).
 
-N/A
+2. 🛡️ Mejoras en Entidades JPA y Persistencia
+Se corrigieron deficiencias en los modelos originales para asegurar la integridad de los datos en la base de datos (DB):
 
-repositorios
+2.1. Tipado Fuerte para Tipos de Sala
+Problema anterior: La sala tenía un campo String tipo susceptible a errores de tipeo.
 
-Interfaces para la persistencia de datos (extienden de JpaRepository).
+Solución: Creé el enum tipoSala (en el paquete ayudas) con valores predefinidos (IMAX, VIP, DOLBY_ATMOS, etc.). En la entidad Sala, usé @Enumerated(EnumType.STRING) para forzar que solo se guarden estos valores en la DB.
 
-N/A
+2.2. Restricciones a Nivel de Columna
+Se añadieron anotaciones @Column a todos los campos para imponer reglas de negocio:
 
-servicios
+Se utilizó nullable = false en campos obligatorios (ej. nombre, nit).
 
-Lógica de negocio pura (interactúa con los repositorios).
+Se usó unique = true en campos que no deben repetirse (ej. nit del Cine).
 
-N/A
+Se definió length en los String para controlar el tamaño de la columna.
 
-modelos.dtos
+2.3. Anti-Bucles de Serialización (Jackson)
+Para evitar que la serialización JSON cayera en bucles infinitos (Cine -> Salas -> Cine...), se implementaron las referencias:
 
-Objetos de Transferencia de Datos para desacoplar la API de las entidades.
+@JsonManagedReference en el lado "padre" (Cine.salas).
 
-N/A
+@JsonBackReference en el lado "hijo" (Sala.cine).
 
-modelos.mapas
+3. ⚙️ Configuración y Dependencias Actualizadas
+El archivo pom.xml se actualizó para soportar todas las nuevas funcionalidades:
 
-Contiene MapStruct para mapear automáticamente entre DTOs y Entidades.
+APIs y Persistencia: Se agregaron los starters clave: spring-boot-starter-web (para REST) y spring-boot-starter-data-jpa (para Hibernate/JPA).
 
-N/A
+Base de Datos: Se cambió el conector de H2 a MySQL (mysql-connector-j), alineado con la configuración de propiedades.
 
-ayudas
+Mapeo: Se incluyeron las dependencias de MapStruct (mapstruct y mapstruct-processor) para la gestión de DTOs.
 
-Clases o Enums auxiliares.
+4. 🔗 Conectividad a la Base de Datos
+El archivo application.properties se configuró para apuntar a un entorno de desarrollo MySQL:
 
-Esta reorganización me permite escalar el proyecto fácilmente y mantiene cada componente enfocado en una sola tarea (Principio de Responsabilidad Única).
+    spring.application.name=parcial2
+    spring.datasource.url=jdbc:mysql://localhost/bd_cine
+    spring.datasource.username=root
+    spring.datasource.password=
+    spring.jpa.hibernate.ddl-auto=create
 
-2. Mejoras y Correcciones de las Entidades JPA
-Los modelos originales eran muy básicos y no incluían las anotaciones de configuración de columna correctas. Hice las siguientes correcciones en Cine, DetalleCine, y Sala:
-
-2.1. Tipado Fuerte para Tipo de Sala
-Antes: El campo tipo en la entidad Sala era un simple String (private String tipo;).
-
-Corrección: Creé el enum tipoSala en el paquete ayudas con opciones como IMAX, VIP, DOLBY_ATMOS, etc. Luego, cambié el tipo de dato en Sala a private tipoSala tipo; y agregué la anotación @Enumerated(EnumType.STRING) para que se guarde correctamente como texto en la base de datos. Esto previene errores de tipeo y restringe los valores posibles.
-
-2.2. Definición Estricta de Columnas
-En todas las entidades (Cine, DetalleCine, Sala), agregué la anotación @Column para especificar los detalles de la tabla:
-
-Se agregó la propiedad length (longitud máxima) para campos de texto como nombre, nit, direccion, etc.
-
-Se agregó nullable = false a campos críticos para asegurar que estos datos son obligatorios.
-
-Se agregó unique = true a campos que deben ser únicos, como nit en Cine, y la combinación direccion/telefono en DetalleCine.
-
-2.3. Control de Referencias en JSON (Jackson)
-Para evitar bucles infinitos al serializar las relaciones a JSON (ej. Cine tiene Salas, y cada Sala referencia el Cine), agregué las anotaciones de Jackson:
-
-Cine.salas ahora usa @JsonManagedReference (el lado "padre").
-
-Sala.cine ahora usa @JsonBackReference (el lado "hijo").
-
-3. Configuración Avanzada de Dependencias (pom.xml)
-El pom.xml inicial solo incluía el starter base y H2 para pruebas. Lo actualicé para construir una API completa:
-
-API REST: Se agregó spring-boot-starter-web.
-
-Persistencia: Se agregó spring-boot-starter-data-jpa para habilitar el uso de JpaRepository.
-
-Base de Datos: Se eliminó la dependencia exclusiva de H2 y se incluyó el conector de MySQL (mysql-connector-j), alineado con la configuración de application.properties.
-
-Mapeo: Se añadieron las dependencias de MapStruct (mapstruct y mapstruct-processor) para la conversión automatizada de DTOs.
-
-4. Conectividad de Base de Datos (application.properties)
-Finalmente, se configuró el proyecto para que se conecte a una base de datos real:
-
-spring.application.name=parcial2
-spring.datasource.url=jdbc:mysql://localhost/bd_cine
-spring.datasource.username=root
-spring.datasource.password=
-spring.jpa.hibernate.ddl-auto=create
-
-Motor: Se cambió a MySQL (bd_cine).
-
-Desarrollo: La propiedad ddl-auto=create está activa, lo que significa que el esquema se creará (y se borrarán los datos previos) cada vez que inicie la aplicación, lo cual es ideal para el desarrollo rápido.
+Nota: El modo ddl-auto=create está activo. Esto es genial para desarrollo (recrea el esquema al iniciar), pero perderá todos los datos cada vez que se reinicie la aplicación.
