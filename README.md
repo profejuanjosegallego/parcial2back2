@@ -56,10 +56,10 @@ Mapeo: Se incluyeron las dependencias de MapStruct (mapstruct y mapstruct-proces
 4. 🔗 Conectividad a la Base de Datos
 El archivo application.properties se configuró para apuntar a un entorno de desarrollo MySQL:
 
-    spring.application.name=parcial2
-    spring.datasource.url=jdbc:mysql://localhost/bd_cine
-    spring.datasource.username=root
-    spring.datasource.password=
-    spring.jpa.hibernate.ddl-auto=create
+        spring.application.name=parcial2
+        spring.datasource.url=jdbc:mysql://localhost/bd_cine
+        spring.datasource.username=root
+        spring.datasource.password=
+        spring.jpa.hibernate.ddl-auto=create
 
 Nota: El modo ddl-auto=create está activo. Esto es genial para desarrollo (recrea el esquema al iniciar), pero perderá todos los datos cada vez que se reinicie la aplicación.
