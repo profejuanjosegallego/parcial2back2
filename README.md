@@ -40,9 +40,9 @@ Se definió length en los String para controlar el tamaño de la columna.
 2.3. Anti-Bucles de Serialización (Jackson)
 Para evitar que la serialización JSON cayera en bucles infinitos (Cine -> Salas -> Cine...), se implementaron las referencias:
 
-@JsonManagedReference en el lado "padre" (Cine.salas).
+        @JsonManagedReference en el lado "padre" (Cine.salas).
 
-@JsonBackReference en el lado "hijo" (Sala.cine).
+        @JsonBackReference en el lado "hijo" (Sala.cine).
 
 3. ⚙️ Configuración y Dependencias Actualizadas
 El archivo pom.xml se actualizó para soportar todas las nuevas funcionalidades:
