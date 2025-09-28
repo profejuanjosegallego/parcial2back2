@@ -10,11 +10,9 @@ import java.util.Optional;
 @Repository
 public interface ISalaRepositorio extends JpaRepository<Sala,Long> {
 
-    Optional<Sala>findById(Long id);
 
-    List<Sala> findByNombre(String nombre);
+    List<Sala> findByCapacidad(Integer capacidad);
+    List<Sala> findByCine_Id(Long cineId);
+    List<Sala> findByCine_Nombre(String nombreCine);
 
-    List<Sala> findByTipo(String tipo);
-
-    List<Sala> findByIdCine(Long id);
-}
+   }

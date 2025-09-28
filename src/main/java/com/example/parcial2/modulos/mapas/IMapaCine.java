@@ -7,8 +7,7 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface IMapaCine {
-    @Mapping(source ="cine.nombre" ,target ="nombre" )
-    @Mapping(source = "cine.capacidad",target = "capacidad")
-    @Mapping(source = "cine.ciudad",target = "ciudad")
+    @Mapping(source ="nombre" ,target ="nombre" )
+    @Mapping(source = "detalle.ciudad",target = "ciudad")
     CineDto convertirModeloADto(Cine cine);
 }

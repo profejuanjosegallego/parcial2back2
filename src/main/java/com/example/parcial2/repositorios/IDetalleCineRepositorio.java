@@ -10,9 +10,7 @@ import java.util.Optional;
 @Repository
 public interface IDetalleCineRepositorio extends JpaRepository<DetalleCine,Long> {
 
-      List<DetalleCine> findByNmbreCine(String nombre);
-
-      Optional<DetalleCine>findByid(Long id);
-
-      List<DetalleCine> findByCiudad(String ciudad);
+    List<DetalleCine> findByCiudad(String ciudad);
+    List<DetalleCine> findByCine_Id(Long cineId);
+    List<DetalleCine> findByCine_Nombre(String nombre);
 }

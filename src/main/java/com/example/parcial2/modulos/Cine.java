@@ -18,7 +18,6 @@ public class Cine {
     @Column(nullable = false,length = 10)
     private String nit;
 
-
     @OneToOne(mappedBy = "cine")
     @JsonBackReference(value = "referenciaCineDetalleCine")
     private DetalleCine detalle;
@@ -26,4 +25,44 @@ public class Cine {
     @OneToMany(mappedBy = "cine")
     @JsonManagedReference(value = "referenciaSalasCine")
     private List<Sala> salas;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNit() {
+        return nit;
+    }
+
+    public void setNit(String nit) {
+        this.nit = nit;
+    }
+
+    public DetalleCine getDetalle() {
+        return detalle;
+    }
+
+    public void setDetalle(DetalleCine detalle) {
+        this.detalle = detalle;
+    }
+
+    public List<Sala> getSalas() {
+        return salas;
+    }
+
+    public void setSalas(List<Sala> salas) {
+        this.salas = salas;
+    }
 }
