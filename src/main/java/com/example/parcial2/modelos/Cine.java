@@ -1,0 +1,81 @@
+package com.example.parcial2.modelos;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+
+import java.util.List;
+
+@Entity
+@Table(name = "cines")
+public class Cine {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    @Column(name = "nombre", nullable = false, unique = false, length = 255)
+    private String nombre;
+    @Column(name= "nit" , nullable = false, unique = true, length = 50)
+    private String nit;
+
+    //Relaciones
+
+    @OneToOne(mappedBy = "cine")
+    @JsonBackReference(value = "relaciondetallecine_cine")
+    private DetalleCine detalle;
+
+    @OneToMany(mappedBy = "cine")
+    @JsonManagedReference(value = "relacioncinesala")
+    private List<Sala> salas;
+
+    public Cine() {
+    }
+
+    public Cine(Integer id, String nombre, String nit, DetalleCine detalle, List<Sala> salas) {
+        this.id = id;
+        this.nombre = nombre;
+        this.nit = nit;
+        this.detalle = detalle;
+        this.salas = salas;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNit() {
+        return nit;
+    }
+
+    public void setNit(String nit) {
+        this.nit = nit;
+    }
+
+    public DetalleCine getDetalle() {
+        return detalle;
+    }
+
+    public void setDetalle(DetalleCine detalle) {
+        this.detalle = detalle;
+    }
+
+    public List<Sala> getSalas() {
+        return salas;
+    }
+
+    public void setSalas(List<Sala> salas) {
+        this.salas = salas;
+    }
+}
