@@ -2,7 +2,13 @@ package com.example.parcial2.repository;
 
 import com.example.parcial2.DetalleCine;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.Optional;
 
 public interface DetalleCineRepository extends JpaRepository<DetalleCine, Long> {
-    // Custom @Query will be added in Commit 2
+
+    @Query("SELECT d FROM DetalleCine d WHERE d.cine.nit = :nit")
+    Optional<DetalleCine> findByCineNit(@Param("nit") String nit);
 }
