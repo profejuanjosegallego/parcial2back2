@@ -1,5 +1,9 @@
 package com.example.parcial2;
 
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "cines")
 public class Cine {
@@ -11,9 +15,54 @@ public class Cine {
     private String nombre;
     private String nit;
 
-    @OneToOne(mappedBy = "cine")
+    @OneToOne(mappedBy = "cine", cascade = CascadeType.ALL)
     private DetalleCine detalle;
 
-    @OneToMany(mappedBy = "cine")
-    private List<Sala> salas;
+    @OneToMany(mappedBy = "cine", cascade = CascadeType.ALL)
+    private List<Sala> salas = new ArrayList<>();
+
+    // Constructor vacío
+    public Cine() {}
+
+    // Getters y setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNit() {
+        return nit;
+    }
+
+    public void setNit(String nit) {
+        this.nit = nit;
+    }
+
+    public DetalleCine getDetalle() {
+        return detalle;
+    }
+
+    public void setDetalle(DetalleCine detalle) {
+        this.detalle = detalle;
+    }
+
+    public List<Sala> getSalas() {
+        return salas;
+    }
+
+    public void setSalas(List<Sala> salas) {
+        this.salas = salas;
+    }
+
 }
