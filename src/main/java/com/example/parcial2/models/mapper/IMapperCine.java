@@ -13,7 +13,7 @@ public interface IMapperCine {
   @Mapping(source = "nombre", target = "nombre")
   @Mapping(source = "nit", target = "nit")
   @Mapping(source = "ciudad", target = "ciudad")
-  @Mapping(source = "DetalleCine.tiposala", target = "tiposala")
+  @Mapping(source = "Sala.tiposala", target = "tiposala")
   CineDTO toDto(Cine cine);
 
   List<CineDTO> listToDto(List<Cine> cine);
