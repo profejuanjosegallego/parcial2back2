@@ -1,5 +1,7 @@
 package com.example.parcial2;
 
+import jakarta.persistence.*;
+
 @Entity
 @Table(name = "cines")
 public class Cine {
@@ -9,11 +11,21 @@ public class Cine {
     private Long id;
 
     private String nombre;
-    private String nit;
+    private String direccion;
 
-    @OneToOne(mappedBy = "cine")
-    private DetalleCine detalle;
+    public Cine() {}
 
-    @OneToMany(mappedBy = "cine")
-    private List<Sala> salas;
+    public Cine(String nombre, String direccion) {
+        this.nombre = nombre;
+        this.direccion = direccion;
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public String getDireccion() { return direccion; }
+    public void setDireccion(String direccion) { this.direccion = direccion; }
 }
