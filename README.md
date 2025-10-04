@@ -16,23 +16,23 @@ Backend desarrollado para el parcial de Backend 2 que permite registrar y persis
 
 ## 🏗️ Estructura del Proyecto
 
-src/main/java/
-├── ayudas/          # Utilidades y manejo de errores
-│   ├── MensajeError.java
-│   └── Tipos.java
-├── dtos/            # Data Transfer Objects
-│   └── CineDTO.java
-├── mapper/          # Conversión entidad-DTO
-│   └── IMapaCine.java
-├── modelos/         # Entidades JPA
-│   ├── Cine.java
-│   ├── DetalleCine.java
-│   └── Sala.java
-├── repositorios/    # Capa de acceso a datos
-│   ├── ICineRepositorio.java
-│   └── ISalaRepositorio.java
-└── servicios/       # Lógica de negocio
-└── CineServicio.java
+- src/main/java/
+- ├── ayudas/          # Utilidades y manejo de errores
+- │   ├── MensajeError.java
+- │   └── Tipos.java
+- ├── dtos/            # Data Transfer Objects
+- │   └── CineDTO.java
+- ├── mapper/          # Conversión entidad-DTO
+- │   └── IMapaCine.java
+- ├── modelos/         # Entidades JPA
+- │   ├── Cine.java
+- │   ├── DetalleCine.java
+- │   └── Sala.java
+- ├── repositorios/    # Capa de acceso a datos
+- │   ├── ICineRepositorio.java
+- │   └── ISalaRepositorio.java
+- └── servicios/       # Lógica de negocio
+- └── CineServicio.java
 
 ## 🔧 Tecnologías Utilizadas
 
